@@ -38,7 +38,7 @@ sudo ./vps-server/setup.sh --domain log.example.com --log-dir /path/to/logs --po
 
 ### 2. Obsidian 插件安装
 
-1. 下载 [最新 Release](https://github.com/xgydev/clawsync/releases) 中的 `main.js`、`manifest.json`、`styles.css`
+1. 下载 [最新 Release](https://github.com/Reno9527/clawsync/releases) 中的 `main.js`、`manifest.json`、`styles.css`
 2. 在 Obsidian vault 中创建 `.obsidian/plugins/clawsync/` 目录
 3. 将下载的文件复制到该目录
 4. 在 Obsidian 设置 → 第三方插件 中启用 ClawSync

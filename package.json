@@ -6,7 +6,7 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/xgydev/clawsync.git"
+    "url": "https://github.com/Reno9527/clawsync.git"
   },
   "scripts": {
     "dev": "node esbuild.config.mjs",
