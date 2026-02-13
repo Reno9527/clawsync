@@ -1,0 +1,44 @@
+# ClawSync - Nginx 配置示例
+# 由 setup.sh 自动生成，此文件仅供参考
+
+server {
+    listen 443 ssl;
+    server_name your-domain.com;
+
+    ssl_certificate     /etc/letsencrypt/live/your-domain.com/fullchain.pem;
+    ssl_certificate_key /etc/letsencrypt/live/your-domain.com/privkey.pem;
+    ssl_protocols       TLSv1.2 TLSv1.3;
+
+    # 文件列表接口（JSON 格式）
+    location = /logs/ {
+        alias /path/to/your/logs/;
+
+        if ($http_authorization != "Bearer YOUR_TOKEN_HERE") {
+            return 403;
+        }
+
+        add_header Cache-Control "no-cache, no-store, must-revalidate";
+        add_header Pragma "no-cache";
+        autoindex on;
+        autoindex_format json;
+    }
+
+    # 文件下载接口
+    location /logs/ {
+        alias /path/to/your/logs/;
+
+        if ($http_authorization != "Bearer YOUR_TOKEN_HERE") {
+            return 403;
+        }
+
+        limit_except GET {
+            deny all;
+        }
+
+        add_header Cache-Control "no-cache, no-store, must-revalidate";
+        add_header Pragma "no-cache";
+        default_type text/plain;
+        charset utf-8;
+        autoindex off;
+    }
+}

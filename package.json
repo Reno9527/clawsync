@@ -1,0 +1,22 @@
+{
+  "name": "clawsync",
+  "version": "1.0.0",
+  "description": "Sync OpenClaw logs from VPS to Obsidian daily notes",
+  "main": "main.js",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/xgydev/clawsync.git"
+  },
+  "scripts": {
+    "dev": "node esbuild.config.mjs",
+    "build": "node esbuild.config.mjs production"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.0",
+    "builtin-modules": "^3.3.0",
+    "esbuild": "^0.20.0",
+    "obsidian": "^1.5.0",
+    "typescript": "^5.3.0"
+  }
+}

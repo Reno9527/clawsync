@@ -1,0 +1,4 @@
+/* VPS Log Sync - Settings styles */
+.vps-log-sync-settings .setting-item-description {
+  white-space: pre-line;
+}
